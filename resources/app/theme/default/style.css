@@ -1,48 +1,38 @@
-/* Theme de la page principale */
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: white;
+/* Thème clair */
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f1f4f9;
+  --border: #d9e0ea;
+  --text: #16202e;
+  --text-muted: #5b6a80;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --success: #059669;
+  --warning: #b45309;
+  --danger: #dc2626;
+  --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+  --overlay: rgba(15, 23, 42, 0.45);
 }
 
-.DIVParametre{
-  width: 700px;
-  margin: 0 auto;
-  text-align: center;
-  border-style: solid;
-  border-color: grey;
-  border-radius: 10px;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  background-color: white;
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
 }
-.DIVPKGSend{
-  width: 350px;
-  border-style: solid;
-  border-color: grey;
-  border-radius: 10px;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  padding-left: 10px;
-  background-color: white;
+
+::-webkit-scrollbar-track {
+  background: transparent;
 }
-.DIVPKGTorrent{
-  width: 350px;
-  margin-left: 410px;
-  margin-top: -86px;
-  border-style: solid;
-  border-color: grey;
-  border-radius: 10px;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  padding-left: 10px;
-  background-color: white;
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background-clip: padding-box;
 }
-.DIVTaskLogs{
-  border-style: solid;
-  border-color: grey;
-  border-radius: 10px;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  padding-left: 10px;
-  background-color: white;
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+  background-clip: padding-box;
 }

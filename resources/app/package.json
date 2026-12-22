@@ -11,9 +11,7 @@
     "electron-packager": "^12.2.0"
   },
   "dependencies": {
-    "electron-config": "^1.0.0",
-    "express": "^4.16.4",
-    "jquery": "^3.3.1",
-    "webtorrent": "^0.102.4"
+    "node-unrar-js": "2.0.2",
+    "webtorrent": "0.102.4"
   }
 }

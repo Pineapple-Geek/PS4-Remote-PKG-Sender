@@ -1,126 +1,161 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
   <head>
     <meta charset="UTF-8">
     <title>PS4 Remote PKG Sender</title>
-    <link href="./style.css" rel="stylesheet"> 
-    <link id="LinkCSS" href="*" rel="stylesheet">
-    <script src="./jquery-3.6.0.min.js"></script>
+    <link href="./style.css" rel="stylesheet">
+    <link id="LinkCSS" href="./theme/dark/style.css" rel="stylesheet">
   </head>
   <body>
-  	<div class="DIVParametre" style="">
-    <label>LOCAL IP:</label>
-    <select id="localIP">
-    </select>
-    <label>PORT: </label>
-    <input type="text" id="portNumber" value="2121">
-    <input type="button" id="changePort" value="CHANGE PORT"/>
-    <br><br>
-    <label>PS4 IP:</label>
-    <input type="text" placeholder="192.168.1.100" value="192.168.1.100" id="PS4IP" />
-    </div>
-    <br><br>
-    <div class="DIVPKGSend">
-    <label>PKG Files:</label>
-    <div class="files"></div>
-    <input type="file" id="filePicker" multiple accept=".pkg" />
-    <br>
-    <input type="button" value="SEND" id="send" disabled />
-    </div>
-    <div class="DIVPKGTorrent">
-    <label>Torrent magnet link</label>
-    <input type="text" id="magnetLink" /><br>
-    <label> PORT: </label>
-    <input type="text" id="torrentPortNumber" value="80">
-    <br>
-    <input type="button" value="START TORRENT SERVER AND SEND" id="sendTorrent" />
-    </div>
-    <br><br>
-    <div class="DIVTaskLogs">
-    <label>Tasks:</label>
-    <div class="tasks"></div>
-    <br><br>
-    <label>Log:</label><br>
-    <textarea id="log" rows="12" cols="86" style="overflow:auto;resize:none"></textarea>
-    </div>
-
-    <div id="ModalPKG" class="modal">
-
-      <!-- Modal content -->
-      <div class="modal-content">
-        <h3>Liste des fichiers PKG trouver dans le MagnetLink : </h3>
-        <div class="MaListe">
-                <ul id="listpkg"></ul>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-logo">PS4</div>
+          <div>
+            <h1>Remote PKG Installer</h1>
+            <p class="subtitle">Envoyez vos paquets PKG vers votre PlayStation 4</p>
+          </div>
         </div>
-        <input type="button" value="VALIDER" class="BtnValider" id="Valider" />
+        <div class="header-actions">
+          <span id="serverStatus" class="status-pill status-pending">Serveur…</span>
+          <button type="button" class="btn btn-secondary" id="openTheme">Thème</button>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Connexion</h2>
+          <p class="card-hint">Adresse réseau du PC et adresse IP de la PS4</p>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="localIP">IP locale du PC</label>
+            <select id="localIP"></select>
+          </div>
+          <div class="field">
+            <label for="portNumber">Port HTTP</label>
+            <div class="field-row">
+              <input type="number" id="portNumber" value="2121" min="1" max="65535">
+              <button type="button" class="btn btn-secondary" id="changePort">Changer le port</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="PS4IP">IP de la PS4</label>
+            <input type="text" id="PS4IP" placeholder="192.168.1.100" value="192.168.1.100" autocomplete="off">
+          </div>
+        </div>
+        <div class="ps4-bar">
+          <span id="ps4Status" class="status-pill status-pending">Statut PS4 inconnu</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="discoverPs4">Découvrir</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="checkPs4">Vérifier</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="wakePs4">Réveiller</button>
+        </div>
+        <div id="ps4Devices" class="device-list" hidden></div>
+        <details class="advanced">
+          <summary>Options avancées (réveil)</summary>
+          <div class="field">
+            <label for="ps4Credential">User credential PSN</label>
+            <input type="text" id="ps4Credential" placeholder="Requis uniquement pour réveiller la PS4" autocomplete="off">
+            <p class="card-hint">Le réveil depuis la veille utilise le credential PSN de la console. Laissez ce champ vide si vous ne l'utilisez pas.</p>
+          </div>
+        </details>
+      </section>
+
+      <div class="grid-main">
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">Installer des fichiers locaux</h2>
+            <p class="card-hint">Fichiers .pkg ou archives .rar servis par le PC</p>
+          </div>
+          <div id="dropZone" class="drop-zone">
+            <input type="file" id="filePicker" accept=".pkg,.rar" multiple hidden>
+            <div class="drop-icon">⬆</div>
+            <p class="drop-text">Glissez vos fichiers <strong>.pkg</strong> ou <strong>.rar</strong> ici</p>
+            <button type="button" class="btn btn-secondary" id="browseFiles">Choisir des fichiers</button>
+          </div>
+          <div class="files" id="fileList"></div>
+          <button type="button" class="btn btn-primary btn-block" id="send" disabled>Installer sur la PS4</button>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">Installer via torrent</h2>
+            <p class="card-hint">Les fichiers PKG sont lus dans le torrent et envoyés à la PS4</p>
+          </div>
+          <div class="field">
+            <label for="magnetLink">Lien magnet</label>
+            <input type="text" id="magnetLink" placeholder="magnet:?xt=urn:btih:..." autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="torrentPortNumber">Port du serveur torrent</label>
+            <input type="number" id="torrentPortNumber" value="80" min="1" max="65535">
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="sendTorrent">Démarrer le torrent et envoyer</button>
+          <div id="torrentStatus" class="torrent-status" hidden></div>
+        </section>
+
       </div>
 
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Tâches</h2>
+          <p class="card-hint">Suivi automatique des installations sur la PS4</p>
+        </div>
+        <div id="taskList" class="tasks">
+          <div class="empty-state">Aucune tâche pour le moment.</div>
+        </div>
+        <div class="log-head">
+          <h3>Journal</h3>
+          <button type="button" class="btn btn-ghost btn-sm" id="clearLog">Effacer</button>
+        </div>
+        <div id="log" class="log" aria-live="polite"></div>
+      </section>
     </div>
 
-    <div id="ModalTheme" class="modaltheme">
+    <div id="toastContainer" class="toast-container"></div>
 
-      <!-- Modal content -->
-      <div class="modal-content-theme">
-        <h3>Inscrire le nom du thème : </h3>
-	    <input type="text" id="ThemeTXT" value="" required>
-	    <input type="button" value="VALIDER" class="BtnValiderTheme" id="ValiderTheme" />
+    <div id="ModalPKG" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalPkgTitle">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h3 id="modalPkgTitle">Fichiers PKG du torrent</h3>
+            <p class="card-hint">Choisissez l'ordre d'installation</p>
+          </div>
+          <button type="button" class="modal-close" data-close="ModalPKG" aria-label="Fermer">×</button>
+        </div>
+        <div class="MaListe">
+          <ul id="listpkg" class="pkg-list"></ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="ModalPKG">Annuler</button>
+          <button type="button" class="btn btn-primary" id="Valider">Valider et envoyer</button>
+        </div>
       </div>
-
     </div>
 
-    <script>
-	function loadtheme(fileLocation) {
-	    $.getJSON(fileLocation, function( data ) {
-		    document.getElementById("LinkCSS").href = "./theme/" + data.theme + "/style.css";
-		});
-	}
-
-   	window.onload = function() {
-   		var newURL = "./config.json";
-	    loadtheme(newURL);
-	}; 
-
-    function Uplist(id) {
-        const words = id.split('-');
-        var thispkglist = words[0] + words[1];
-        var nextpkglist = words[0] + (parseInt(words[1]) - 1);
-
-        var thispkglisttext = document.getElementById(thispkglist).innerHTML;
-        var nextpkglisttext = document.getElementById(nextpkglist).innerHTML;
-
-        document.getElementById(thispkglist).innerHTML = nextpkglisttext;
-        document.getElementById(nextpkglist).innerHTML = thispkglisttext;
-    }
-
-    function Downlist(id) {
-        const words = id.split('-');
-        var thispkglist = words[0] + words[1];
-        var nextpkglist = words[0] + (parseInt(words[1]) + 1);
-
-        var thispkglisttext = document.getElementById(thispkglist).innerHTML;
-        var nextpkglisttext = document.getElementById(nextpkglist).innerHTML;
-
-        document.getElementById(thispkglist).innerHTML = nextpkglisttext;
-        document.getElementById(nextpkglist).innerHTML = thispkglisttext;
-    }
-
-    </script>
-
-    <script>
-      window.$ = window.jQuery = require('jquery');
-    </script>
-
-    <script>
-      window.WebTorrent = require('webtorrent');
-    </script>
-
-    <script> 
-    	window.$ = window.jQuery = require('./jquery-3.6.0.min.js') 
-	</script>
+    <div id="ModalTheme" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalThemeTitle">
+      <div class="modal-content modal-content-small">
+        <div class="modal-header">
+          <div>
+            <h3 id="modalThemeTitle">Choisir un thème</h3>
+            <p class="card-hint">Les thèmes disponibles sont dans le dossier theme</p>
+          </div>
+          <button type="button" class="modal-close" data-close="ModalTheme" aria-label="Fermer">×</button>
+        </div>
+        <div id="themeList" class="theme-list"></div>
+        <div class="field">
+          <label for="ThemeTXT">Nom du thème</label>
+          <input type="text" id="ThemeTXT" placeholder="dark, default…" autocomplete="off">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="ModalTheme">Annuler</button>
+          <button type="button" class="btn btn-primary" id="ValiderTheme">Appliquer</button>
+        </div>
+      </div>
+    </div>
 
     <script>
       require('./renderer.js');
     </script>
-
   </body>
 </html>
