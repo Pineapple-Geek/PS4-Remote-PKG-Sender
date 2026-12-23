@@ -49,7 +49,7 @@ const $ = function (id) {
 /* ------------------------------ État ------------------------------ */
 
 let httpServer = null;
-let httpPort = 2121;
+let httpPort = 8080;
 let sending = false;
 let torrentBusy = false;
 let extracting = false;
@@ -438,6 +438,16 @@ interfaces.forEach(function (iface) {
 });
 if (initialConfig.localip && interfaces.some(function (i) { return i.ip === initialConfig.localip; })) {
   localSelect.value = initialConfig.localip;
+} else if (initialConfig.ps4ip) {
+  // Choisit l'interface sur le même réseau que la PS4.
+  const ps4Prefix = String(initialConfig.ps4ip).split('.').slice(0, 3).join('.');
+  const sameNet = interfaces.filter(function (i) {
+    return i.ip.split('.').slice(0, 3).join('.') === ps4Prefix;
+  });
+  if (sameNet.length) {
+    localSelect.value = sameNet[0].ip;
+    writeConfig({ localip: sameNet[0].ip });
+  }
 }
 localSelect.addEventListener('change', function () {
   writeConfig({ localip: this.value });
@@ -931,10 +941,15 @@ function installErrorMessage(data) {
   return 'Erreur inconnue';
 }
 
+// L'API renvoie exists sous forme de texte ("false") ou de booléen.
+function installerIsRunning(data) {
+  return !!(data && data.status === 'success' && (data.exists === false || data.exists === 'false'));
+}
+
 function isInstallerRunning() {
   return ps4Request('is_exists', { title_id: '' }, 2500).then(function (result) {
     const data = parsePs4Response(result.body);
-    return !!(data && data.status === 'success' && data.exists === false);
+    return installerIsRunning(data);
   }).catch(function () {
     return false;
   });
@@ -1120,7 +1135,7 @@ function checkPs4Status(showToast) {
     const data = parsePs4Response(result.body);
     return {
       reachable: true,
-      running: !!(data && data.status === 'success' && data.exists === false)
+      running: installerIsRunning(data)
     };
   }).catch(function () {
     return { reachable: false, running: false };
@@ -1504,6 +1519,16 @@ function refreshAllTasks() {
   });
 }
 
+function deleteTaskLocal(taskId) {
+  tasks.delete(taskId);
+  const cfg = readConfig();
+  if (cfg.installRequests && typeof cfg.installRequests === 'object') {
+    delete cfg.installRequests[taskId];
+    writeConfig({ installRequests: cfg.installRequests });
+  }
+  renderTasks();
+}
+
 function handleTaskAction(action, taskId, btn) {
   const ip = getPs4Ip();
   if (!isValidIPv4(ip)) {
@@ -1512,6 +1537,23 @@ function handleTaskAction(action, taskId, btn) {
   }
   if (btn) {
     btn.disabled = true;
+  }
+  if (action === 'remove') {
+    // Retrait de la liste locale même si la PS4 ne répond pas.
+    ps4Request(TASK_ENDPOINTS[action], { task_id: taskId }, 3000).then(function (result) {
+      const data = parsePs4Response(result.body);
+      log('Tâche #' + taskId + ' (remove) → ' + result.body);
+      if (!data || data.status !== 'success') {
+        log('Tâche #' + taskId + ' : retirée de la liste locale (non retirée sur la PS4).', 'warning');
+      }
+      deleteTaskLocal(taskId);
+      toast('Tâche #' + taskId + ' retirée.', 'success');
+    }).catch(function (err) {
+      log('Tâche #' + taskId + ' : PS4 non joignable (' + err.message + '). Retirée de la liste locale.', 'warning');
+      deleteTaskLocal(taskId);
+      toast('Tâche #' + taskId + ' retirée.', 'success');
+    });
+    return;
   }
   ps4Request(TASK_ENDPOINTS[action], { task_id: taskId }, 3000).then(function (result) {
     const data = parsePs4Response(result.body);
@@ -1524,23 +1566,12 @@ function handleTaskAction(action, taskId, btn) {
       }
       return;
     }
-    if (action === 'remove') {
-      tasks.delete(taskId);
-      const cfg = readConfig();
-      if (cfg.installRequests && typeof cfg.installRequests === 'object') {
-        delete cfg.installRequests[taskId];
-        writeConfig({ installRequests: cfg.installRequests });
-      }
-      renderTasks();
-      toast('Tâche #' + taskId + ' retirée.', 'success');
-    } else {
-      if (btn && btn.parentNode) {
-        btn.disabled = false;
-      }
-      setTimeout(function () {
-        refreshTask(taskId, false);
-      }, 300);
+    if (btn && btn.parentNode) {
+      btn.disabled = false;
     }
+    setTimeout(function () {
+      refreshTask(taskId, false);
+    }, 300);
   }).catch(function (err) {
     log('Erreur sur la tâche #' + taskId + ' → ' + err.message, 'error');
     toast('Impossible de joindre la PS4.', 'error');
@@ -2007,7 +2038,7 @@ renderFileList();
 loadSavedTasks();
 renderTasks();
 updateActionButtons();
-initServer(parseInt($('portNumber').value, 10) || 2121);
+initServer(parseInt($('portNumber').value, 10) || 8080);
 
 checkPs4Status(false);
 ps4CheckTimer = setInterval(function () {

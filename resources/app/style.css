@@ -55,7 +55,7 @@ p {
 .app-shell {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 22px 22px 34px;
+  padding: 6px 16px 6px;
 }
 
 /* ------------------------------ En-tête ------------------------------ */
@@ -65,25 +65,24 @@ p {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  margin-bottom: 18px;
+  margin-bottom: 8px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  margin-bottom: 6px;
 }
 
 .brand-logo {
-  width: 46px;
-  height: 46px;
-  margin-right: 14px;
-  border-radius: 12px;
+  width: 32px;
+  height: 32px;
+  margin-right: 10px;
+  border-radius: 9px;
   background: linear-gradient(135deg, #4f8cff, #7c5cff);
   color: #ffffff;
   font-weight: 800;
-  font-size: 15px;
-  letter-spacing: 0.5px;
+  font-size: 11px;
+  letter-spacing: 0.4px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -92,15 +91,14 @@ p {
 }
 
 .brand h1 {
-  font-size: 21px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.2px;
 }
 
 .subtitle {
-  margin-top: 2px;
   color: var(--text-muted);
-  font-size: 12.5px;
+  font-size: 11px;
 }
 
 .header-actions {
@@ -119,16 +117,16 @@ p {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 18px;
-  margin-bottom: 16px;
+  padding: 8px 12px;
+  margin-bottom: 7px;
   box-shadow: var(--shadow);
 }
 
 .grid-main {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-gap: 16px;
-  margin-bottom: 16px;
+  grid-gap: 8px;
+  margin-bottom: 7px;
 }
 
 .grid-main .card {
@@ -142,19 +140,19 @@ p {
 }
 
 .card-head {
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 
 .card-title {
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 650;
   letter-spacing: 0.1px;
 }
 
 .card-hint {
-  margin-top: 2px;
+  margin-top: 1px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 /* ------------------------------ Formulaires ------------------------------ */
@@ -162,11 +160,11 @@ p {
 .form-grid {
   display: grid;
   grid-template-columns: 1.2fr 1fr 1fr;
-  grid-gap: 14px;
+  grid-gap: 10px;
 }
 
 .field {
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .form-grid .field {
@@ -175,12 +173,12 @@ p {
 
 .field label {
   display: block;
-  margin-bottom: 6px;
-  font-size: 12px;
+  margin-bottom: 3px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.3px;
 }
 
 .field-row {
@@ -198,13 +196,13 @@ input[type="text"],
 input[type="number"],
 select {
   width: 100%;
-  padding: 9px 11px;
+  padding: 6px 9px;
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 12.5px;
   color: var(--text);
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 8px;
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -222,7 +220,9 @@ input::placeholder {
 }
 
 select {
-  height: 38px;
+  height: 32px;
+  padding-top: 0;
+  padding-bottom: 0;
   cursor: pointer;
 }
 
@@ -232,15 +232,15 @@ select {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 9px 15px;
+  padding: 6px 11px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   line-height: 1.2;
   color: var(--text);
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 8px;
   cursor: pointer;
   white-space: nowrap;
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease, opacity 0.15s ease;
@@ -295,15 +295,15 @@ select {
 }
 
 .btn-sm {
-  padding: 5px 10px;
-  font-size: 12px;
+  padding: 3px 8px;
+  font-size: 11.5px;
   border-radius: 7px;
 }
 
 .btn-block {
   display: flex;
   width: 100%;
-  padding: 11px 16px;
+  padding: 8px 12px;
 }
 
 .link-btn {
@@ -323,8 +323,8 @@ select {
 .status-pill {
   display: inline-flex;
   align-items: center;
-  padding: 5px 11px;
-  font-size: 11.5px;
+  padding: 3px 9px;
+  font-size: 11px;
   font-weight: 600;
   border-radius: 999px;
   border: 1px solid var(--border);
@@ -358,14 +358,15 @@ select {
 
 .drop-zone {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  padding: 20px 14px;
-  margin-bottom: 12px;
-  text-align: center;
+  flex-wrap: nowrap;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+  text-align: left;
   border: 1.5px dashed var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--surface-2);
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
@@ -376,13 +377,14 @@ select {
 }
 
 .drop-icon {
-  width: 34px;
-  height: 34px;
-  margin-bottom: 8px;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: 17px;
+  font-size: 13px;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -390,9 +392,20 @@ select {
 }
 
 .drop-text {
-  margin-bottom: 10px;
+  margin-right: 10px;
   color: var(--text-muted);
-  font-size: 12.5px;
+  font-size: 12px;
+}
+
+.torrent-fields {
+  display: grid;
+  grid-template-columns: 1fr 100px;
+  grid-gap: 10px;
+  margin-bottom: 8px;
+}
+
+.torrent-fields .field {
+  margin-bottom: 0;
 }
 
 .drop-text strong {
@@ -402,17 +415,17 @@ select {
 /* ------------------------------ Listes ------------------------------ */
 
 .files {
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   overflow-y: auto;
-  max-height: 190px;
+  max-height: 96px;
 }
 
 .file-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 10px;
-  margin-bottom: 6px;
+  padding: 5px 8px;
+  margin-bottom: 4px;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 9px;
@@ -443,7 +456,7 @@ select {
 }
 
 .empty-state {
-  padding: 12px 10px;
+  padding: 7px 10px;
   text-align: center;
   color: var(--text-muted);
   font-size: 12px;
@@ -454,9 +467,9 @@ select {
 /* ------------------------------ Torrent ------------------------------ */
 
 .torrent-status {
-  margin-top: 12px;
-  padding: 9px 11px;
-  font-size: 12px;
+  margin-top: 8px;
+  padding: 5px 9px;
+  font-size: 11.5px;
   color: var(--text-muted);
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -473,14 +486,14 @@ select {
 /* ------------------------------ Tâches ------------------------------ */
 
 .tasks {
-  margin-bottom: 14px;
-  max-height: 260px;
+  margin-bottom: 6px;
+  max-height: 104px;
   overflow-y: auto;
 }
 
 .task-item {
-  padding: 11px 12px;
-  margin-bottom: 8px;
+  padding: 6px 9px;
+  margin-bottom: 5px;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -490,7 +503,7 @@ select {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: 5px;
 }
 
 .task-title {
@@ -547,8 +560,8 @@ select {
 }
 
 .progress {
-  height: 6px;
-  margin-bottom: 9px;
+  height: 5px;
+  margin-bottom: 5px;
   background: var(--border);
   border-radius: 999px;
   overflow: hidden;
@@ -578,7 +591,7 @@ select {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 6px;
+  margin-bottom: 3px;
 }
 
 .log-head h3 {
@@ -590,12 +603,12 @@ select {
 }
 
 .log {
-  height: 170px;
-  padding: 10px 12px;
+  height: 42px;
+  padding: 6px 9px;
   overflow-y: auto;
   font-family: Consolas, "Courier New", monospace;
-  font-size: 11.5px;
-  line-height: 1.5;
+  font-size: 11px;
+  line-height: 1.35;
   color: var(--text-muted);
   background: var(--bg);
   border: 1px solid var(--border);
@@ -904,17 +917,17 @@ select {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  margin-top: 14px;
+  margin-top: 8px;
 }
 
 .ps4-bar .status-pill {
-  margin-right: 10px;
-  margin-bottom: 4px;
+  margin-right: 8px;
+  margin-bottom: 3px;
 }
 
 .ps4-bar .btn {
-  margin-right: 8px;
-  margin-bottom: 4px;
+  margin-right: 6px;
+  margin-bottom: 3px;
 }
 
 .device-list {
@@ -948,7 +961,7 @@ select {
 }
 
 .advanced {
-  margin-top: 12px;
+  margin-top: 6px;
 }
 
 .advanced summary {
@@ -965,7 +978,7 @@ select {
 
 .advanced .field {
   max-width: 460px;
-  margin-top: 10px;
+  margin-top: 6px;
   margin-bottom: 0;
 }
 
@@ -975,7 +988,7 @@ select {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  margin-bottom: 9px;
+  margin-bottom: 5px;
   font-size: 11.5px;
   color: var(--text-muted);
 }

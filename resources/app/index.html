@@ -35,7 +35,7 @@
           <div class="field">
             <label for="portNumber">Port HTTP</label>
             <div class="field-row">
-              <input type="number" id="portNumber" value="2121" min="1" max="65535">
+              <input type="number" id="portNumber" value="8080" min="1" max="65535">
               <button type="button" class="btn btn-secondary" id="changePort">Changer le port</button>
             </div>
           </div>
@@ -71,7 +71,7 @@
             <input type="file" id="filePicker" accept=".pkg,.rar" multiple hidden>
             <div class="drop-icon">⬆</div>
             <p class="drop-text">Glissez vos fichiers <strong>.pkg</strong> ou <strong>.rar</strong> ici</p>
-            <button type="button" class="btn btn-secondary" id="browseFiles">Choisir des fichiers</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="browseFiles">Choisir des fichiers</button>
           </div>
           <div class="files" id="fileList"></div>
           <button type="button" class="btn btn-primary btn-block" id="send" disabled>Installer sur la PS4</button>
@@ -82,13 +82,15 @@
             <h2 class="card-title">Installer via torrent</h2>
             <p class="card-hint">Les fichiers PKG sont lus dans le torrent et envoyés à la PS4</p>
           </div>
-          <div class="field">
-            <label for="magnetLink">Lien magnet</label>
-            <input type="text" id="magnetLink" placeholder="magnet:?xt=urn:btih:..." autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="torrentPortNumber">Port du serveur torrent</label>
-            <input type="number" id="torrentPortNumber" value="80" min="1" max="65535">
+          <div class="torrent-fields">
+            <div class="field">
+              <label for="magnetLink">Lien magnet</label>
+              <input type="text" id="magnetLink" placeholder="magnet:?xt=urn:btih:..." autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="torrentPortNumber">Port torrent</label>
+              <input type="number" id="torrentPortNumber" value="80" min="1" max="65535">
+            </div>
           </div>
           <button type="button" class="btn btn-primary btn-block" id="sendTorrent">Démarrer le torrent et envoyer</button>
           <div id="torrentStatus" class="torrent-status" hidden></div>
